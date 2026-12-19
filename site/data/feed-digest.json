@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-18T21:21:43.739580Z",
+  "generated_at": "2026-12-19T21:21:08.987526Z",
   "analyzer": {
     "name": "tiny-naive-bayes-plus-rules",
     "version": "2.0",
@@ -38,18 +38,16 @@
     "source_total": 4,
     "priorities": {
       "今すぐ確認": 2,
-      "今週確認": 29,
-      "記録のみ": 17
+      "今週確認": 26,
+      "記録のみ": 20
     },
     "categories": {
-      "genai": 13,
+      "genai": 16,
       "network": 8,
       "security": 7,
       "deprecation": 6,
-      "data": 6,
       "operations": 6,
-      "cost": 1,
-      "certification": 1
+      "data": 5
     },
     "vendors": {
       "gcp": 12,
@@ -58,28 +56,61 @@
       "oci": 12
     },
     "stages": {
-      "update": 25,
-      "security": 3,
+      "security": 2,
+      "update": 26,
+      "ga": 15,
       "deprecation": 1,
       "retirement": 3,
-      "ga": 16
+      "preview": 1
     },
     "top_actions": [
+      {
+        "id": "df17672aac56e397",
+        "vendor": "gcp",
+        "title": "Gemini Enterprise Agent Platform — Security: A security vulnerability tracked as CVE-2026-137925 in custom training jobs has been addressed, and no customer action is required. For more",
+        "action": "既存構成への適用範囲、既定値、監査証跡を確認し、必要なら統制と例外手順を更新します。"
+      },
       {
         "id": "995ac9554ec0c813",
         "vendor": "gcp",
         "title": "Cortex Framework — Breaking: For upgrade instructions and breaking change details, see Upgrade to version 7.1 .",
         "action": "終了日、影響inventory、代替手段、移行検証、rollbackを公式情報で確認し、ownerと期限付きIssueを作成します。"
-      },
-      {
-        "id": "caf5cebe0cf35349",
-        "vendor": "gcp",
-        "title": "Google Kubernetes Engine — Security: A privilege escalation vulnerability in Google Kubernetes Engine (GKE) allows a principal with limited permissions to obtain the permissions",
-        "action": "既存構成への適用範囲、既定値、監査証跡を確認し、必要なら統制と例外手順を更新します。"
       }
     ]
   },
   "items": [
+    {
+      "id": "df17672aac56e397",
+      "vendor": "gcp",
+      "source": "Google Cloud Release Notes",
+      "title": "Gemini Enterprise Agent Platform — Security: A security vulnerability tracked as CVE-2026-137925 in custom training jobs has been addressed, and no customer action is required. For more",
+      "url": "https://docs.cloud.google.com/release-notes",
+      "published_at": "2026-12-16T08:00:00Z",
+      "excerpt": "Security A security vulnerability tracked as CVE-2026-137925 in custom training jobs has been addressed, and no customer action is required. For more information, see the GCP-2026-099 security bulletin . Security Agent Gateway for cross-cloud 0.1.3-preview (Limited Preview) secur",
+      "category": "security",
+      "category_label": "セキュリティ",
+      "tags": [
+        "security",
+        "genai"
+      ],
+      "priority": "今すぐ確認",
+      "release_stage": "security",
+      "comparison_category": "security",
+      "score": 83,
+      "confidence": "高",
+      "signals": [
+        "vulnerability",
+        "agent",
+        "gemini",
+        "security"
+      ],
+      "why_it_matters": "「vulnerability、agent、gemini、security」が検出されました。権限境界、データ保護、プライベート接続または監査設計を変える可能性があります。",
+      "design_perspective": "「vulnerability、agent、gemini、security」が検出されました。権限境界、データ保護、プライベート接続または監査設計を変える可能性があります。 GCPでは「project境界、global platform、managed data、SRE原則から設計する」前提で、Organization / Folder / Projectとzonal・regional・global resource scopeのどこが変わるかを確認します。",
+      "operations_perspective": "Cloud Operations・Audit Logs・quotaとlaunch stage、model/API versionを確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
+      "cross_cloud_context": "セキュリティ領域の比較起点: AWS: Security Hub / GuardDuty / IAM / AZURE: Defender for Cloud / Entra / Policy / GCP: Security Command Center / Cloud IAM / OCI: Cloud Guard / Security Zones / IAM。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
+      "study_impact": "対象: PDE, PCA, PMLE。IAM・暗号化・ネットワーク境界のどの層で効く統制かを整理すると、横断的な設計問題に効きます。",
+      "recommended_action": "既存構成への適用範囲、既定値、監査証跡を確認し、必要なら統制と例外手順を更新します。"
+    },
     {
       "id": "995ac9554ec0c813",
       "vendor": "gcp",
@@ -111,36 +142,6 @@
       "recommended_action": "終了日、影響inventory、代替手段、移行検証、rollbackを公式情報で確認し、ownerと期限付きIssueを作成します。"
     },
     {
-      "id": "caf5cebe0cf35349",
-      "vendor": "gcp",
-      "source": "Google Cloud Release Notes",
-      "title": "Google Kubernetes Engine — Security: A privilege escalation vulnerability in Google Kubernetes Engine (GKE) allows a principal with limited permissions to obtain the permissions",
-      "url": "https://docs.cloud.google.com/release-notes",
-      "published_at": "2026-12-11T08:00:00Z",
-      "excerpt": "Security A privilege escalation vulnerability in Google Kubernetes Engine (GKE) allows a principal with limited permissions to obtain the permissions of a more privileged IAM service account in the same Google Cloud project. For more information, see the GCP-2026-097 security bul",
-      "category": "security",
-      "category_label": "セキュリティ",
-      "tags": [
-        "security"
-      ],
-      "priority": "今すぐ確認",
-      "release_stage": "security",
-      "comparison_category": "security",
-      "score": 73,
-      "confidence": "高",
-      "signals": [
-        "vulnerability",
-        "security",
-        "iam"
-      ],
-      "why_it_matters": "「vulnerability、security、iam」が検出されました。権限境界、データ保護、プライベート接続または監査設計を変える可能性があります。",
-      "design_perspective": "「vulnerability、security、iam」が検出されました。権限境界、データ保護、プライベート接続または監査設計を変える可能性があります。 GCPでは「project境界、global platform、managed data、SRE原則から設計する」前提で、Organization / Folder / Projectとzonal・regional・global resource scopeのどこが変わるかを確認します。",
-      "operations_perspective": "Cloud Operations・Audit Logs・quotaとlaunch stage、model/API versionを確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
-      "cross_cloud_context": "セキュリティ領域の比較起点: AWS: Security Hub / GuardDuty / IAM / AZURE: Defender for Cloud / Entra / Policy / GCP: Security Command Center / Cloud IAM / OCI: Cloud Guard / Security Zones / IAM。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
-      "study_impact": "対象: PDE, PCA, PMLE。IAM・暗号化・ネットワーク境界のどの層で効く統制かを整理すると、横断的な設計問題に効きます。",
-      "recommended_action": "既存構成への適用範囲、既定値、監査証跡を確認し、必要なら統制と例外手順を更新します。"
-    },
-    {
       "id": "ad4c4638de916fd9",
       "vendor": "gcp",
       "source": "Google Cloud Release Notes",
@@ -157,35 +158,6 @@
       "release_stage": "security",
       "comparison_category": "security",
       "score": 71,
-      "confidence": "高",
-      "signals": [
-        "vulnerability",
-        "security"
-      ],
-      "why_it_matters": "「vulnerability、security」が検出されました。権限境界、データ保護、プライベート接続または監査設計を変える可能性があります。",
-      "design_perspective": "「vulnerability、security」が検出されました。権限境界、データ保護、プライベート接続または監査設計を変える可能性があります。 GCPでは「project境界、global platform、managed data、SRE原則から設計する」前提で、Organization / Folder / Projectとzonal・regional・global resource scopeのどこが変わるかを確認します。",
-      "operations_perspective": "Cloud Operations・Audit Logs・quotaとlaunch stage、model/API versionを確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
-      "cross_cloud_context": "セキュリティ領域の比較起点: AWS: Security Hub / GuardDuty / IAM / AZURE: Defender for Cloud / Entra / Policy / GCP: Security Command Center / Cloud IAM / OCI: Cloud Guard / Security Zones / IAM。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
-      "study_impact": "対象: PDE, PCA, PMLE。IAM・暗号化・ネットワーク境界のどの層で効く統制かを整理すると、横断的な設計問題に効きます。",
-      "recommended_action": "既存構成への適用範囲、既定値、監査証跡を確認し、必要なら統制と例外手順を更新します。"
-    },
-    {
-      "id": "73ebad29d2484e2a",
-      "vendor": "gcp",
-      "source": "Google Cloud Release Notes",
-      "title": "Security Command Center — Feature: Risk Engine calculates exposure scores for External Exposure and software vulnerability findings that are identified in Cloud Run resources.",
-      "url": "https://docs.cloud.google.com/release-notes",
-      "published_at": "2026-12-11T08:00:00Z",
-      "excerpt": "Feature Risk Engine calculates exposure scores for External Exposure and software vulnerability findings that are identified in Cloud Run resources.",
-      "category": "security",
-      "category_label": "セキュリティ",
-      "tags": [
-        "security"
-      ],
-      "priority": "今週確認",
-      "release_stage": "security",
-      "comparison_category": "security",
-      "score": 70,
       "confidence": "高",
       "signals": [
         "vulnerability",
@@ -216,7 +188,7 @@
       "priority": "今週確認",
       "release_stage": "update",
       "comparison_category": "network",
-      "score": 69,
+      "score": 66,
       "confidence": "高",
       "signals": [
         "breaking change",
@@ -228,6 +200,38 @@
       "cross_cloud_context": "ネットワーク領域の比較起点: AWS: VPC / Transit Gateway / PrivateLink / AZURE: VNet / Virtual WAN / Private Link / GCP: VPC / Network Connectivity Center / Private Service Connect / OCI: VCN / DRG / Private Endpoint。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
       "study_impact": "対象: PDE, PCA, PMLE。旧名称・旧方式を正解として覚えないよう、後継サービスと期限を対で記録します。",
       "recommended_action": "終了日、影響inventory、代替手段、移行検証、rollbackを公式情報で確認し、ownerと期限付きIssueを作成します。"
+    },
+    {
+      "id": "cd719c1a989e05a2",
+      "vendor": "gcp",
+      "source": "Google Cloud Release Notes",
+      "title": "BigQuery — Feature: BigQuery generative AI functions now support the gemini-helium model. This model is generally available .",
+      "url": "https://docs.cloud.google.com/release-notes",
+      "published_at": "2026-12-18T08:00:00Z",
+      "excerpt": "Feature BigQuery generative AI functions now support the gemini-helium model. This model is generally available . Announcement Data lineage reporting in Knowledge Catalog for BigQuery pipelines, announced on November 12, 2026 , is disabled by default. To enable data lineage repor",
+      "category": "genai",
+      "category_label": "生成AI",
+      "tags": [
+        "genai",
+        "data",
+        "operations"
+      ],
+      "priority": "今週確認",
+      "release_stage": "ga",
+      "comparison_category": "genai",
+      "score": 64,
+      "confidence": "高",
+      "signals": [
+        "generally available",
+        "gemini",
+        "generative ai"
+      ],
+      "why_it_matters": "「generally available、gemini、generative ai」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。",
+      "design_perspective": "「generally available、gemini、generative ai」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。 GCPでは「project境界、global platform、managed data、SRE原則から設計する」前提で、Organization / Folder / Projectとzonal・regional・global resource scopeのどこが変わるかを確認します。",
+      "operations_perspective": "Cloud Operations・Audit Logs・quotaとlaunch stage、model/API versionを確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
+      "cross_cloud_context": "生成AI領域の比較起点: AWS: Amazon Bedrock / AgentCore / AZURE: Azure AI Foundry / GCP: Vertex AI / Gemini Enterprise / OCI: OCI Generative AI。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
+      "study_impact": "対象: PDE, PCA, PMLE。生成AI系試験では、機能名だけでなく既存方式との使い分けと運用上の制約を確認します。",
+      "recommended_action": "成熟度、対応リージョン、データ境界、評価方法、料金を確認し、採用ADRと運用手順への影響を記録します。"
     },
     {
       "id": "f8ab914f9161f5ad",
@@ -246,7 +250,7 @@
       "priority": "今週確認",
       "release_stage": "deprecation",
       "comparison_category": "network",
-      "score": 66,
+      "score": 63,
       "confidence": "高",
       "signals": [
         "deprecated",
@@ -290,6 +294,36 @@
       "cross_cloud_context": "生成AI領域の比較起点: AWS: Amazon Bedrock / AgentCore / AZURE: Azure AI Foundry / GCP: Vertex AI / Gemini Enterprise / OCI: OCI Generative AI。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
       "study_impact": "対象: AZ-305, SC-100, AZ-700。旧名称・旧方式を正解として覚えないよう、後継サービスと期限を対で記録します。",
       "recommended_action": "終了日、影響inventory、代替手段、移行検証、rollbackを公式情報で確認し、ownerと期限付きIssueを作成します。"
+    },
+    {
+      "id": "0404a03fed1fab8a",
+      "vendor": "gcp",
+      "source": "Google Cloud Release Notes",
+      "title": "Apigee X — Feature: DecisionCallout (AI Decision) policy (Preview)",
+      "url": "https://docs.cloud.google.com/release-notes",
+      "published_at": "2026-12-18T08:00:00Z",
+      "excerpt": "Feature DecisionCallout (AI Decision) policy (Preview) The DecisionCallout policy (listed as AI Decision under AI policies in the Apigee UI) is available in Preview on Apigee. The policy evaluates up to 100 structured binary ( noul ), multiple-choice ( choice ), and ordinal-scale",
+      "category": "genai",
+      "category_label": "生成AI",
+      "tags": [
+        "genai"
+      ],
+      "priority": "今週確認",
+      "release_stage": "preview",
+      "comparison_category": "genai",
+      "score": 61,
+      "confidence": "高",
+      "signals": [
+        "guardrails",
+        "gemini",
+        "guardrail"
+      ],
+      "why_it_matters": "「guardrails、gemini、guardrail」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。",
+      "design_perspective": "「guardrails、gemini、guardrail」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。 GCPでは「project境界、global platform、managed data、SRE原則から設計する」前提で、Organization / Folder / Projectとzonal・regional・global resource scopeのどこが変わるかを確認します。",
+      "operations_perspective": "Cloud Operations・Audit Logs・quotaとlaunch stage、model/API versionを確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
+      "cross_cloud_context": "生成AI領域の比較起点: AWS: Amazon Bedrock / AgentCore / AZURE: Azure AI Foundry / GCP: Vertex AI / Gemini Enterprise / OCI: OCI Generative AI。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
+      "study_impact": "対象: PDE, PCA, PMLE。生成AI系試験では、機能名だけでなく既存方式との使い分けと運用上の制約を確認します。",
+      "recommended_action": "成熟度、対応リージョン、データ境界、評価方法、料金を確認し、採用ADRと運用手順への影響を記録します。"
     },
     {
       "id": "693924aff3bf5f23",
@@ -482,37 +516,6 @@
       "recommended_action": "対象ワークロード、整合性、上限、互換性、移行と復旧方法を確認し、データ設計の差分をADRへ反映します。"
     },
     {
-      "id": "d7d059b794a19d73",
-      "vendor": "aws",
-      "source": "AWS What's New",
-      "title": "Amazon Bedrock now supports Claude Haiku 5.5 through India geographic cross-Region inference",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-haiku-india-cris/",
-      "published_at": "2026-12-15T08:00:00Z",
-      "excerpt": "Amazon Bedrock now offers Claude Haiku 5.5 through India geographic cross-Region inference in the Asia Pacific (Mumbai) and Asia Pacific (Hyderabad) Regions. With India geographic cross-Region inference, inference requests are processed within India, helping customers in regulate",
-      "category": "genai",
-      "category_label": "生成AI",
-      "tags": [
-        "genai",
-        "cost",
-        "operations"
-      ],
-      "priority": "今週確認",
-      "release_stage": "update",
-      "comparison_category": "genai",
-      "score": 57,
-      "confidence": "高",
-      "signals": [
-        "agent",
-        "bedrock"
-      ],
-      "why_it_matters": "「agent、bedrock」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。",
-      "design_perspective": "「agent、bedrock」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。 AWSでは「service primitivesをaccount/Region境界で組み合わせる」前提で、Account / OU / Region / VPCとservice固有resource policyのどこが変わるかを確認します。",
-      "operations_perspective": "CloudWatch・CloudTrail・Configとservice quota、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
-      "cross_cloud_context": "生成AI領域の比較起点: AWS: Amazon Bedrock / AgentCore / AZURE: Azure AI Foundry / GCP: Vertex AI / Gemini Enterprise / OCI: OCI Generative AI。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
-      "study_impact": "対象: AIP-C01, SAP-C02, SCS-C03。生成AI系試験では、機能名だけでなく既存方式との使い分けと運用上の制約を確認します。",
-      "recommended_action": "成熟度、対応リージョン、データ境界、評価方法、料金を確認し、採用ADRと運用手順への影響を記録します。"
-    },
-    {
       "id": "74082dc57f25ce2d",
       "vendor": "oci",
       "source": "OCI Release Notes",
@@ -566,36 +569,6 @@
       ],
       "why_it_matters": "「gemini、openai」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。",
       "design_perspective": "「gemini、openai」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。 GCPでは「project境界、global platform、managed data、SRE原則から設計する」前提で、Organization / Folder / Projectとzonal・regional・global resource scopeのどこが変わるかを確認します。",
-      "operations_perspective": "Cloud Operations・Audit Logs・quotaとlaunch stage、model/API versionを確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
-      "cross_cloud_context": "生成AI領域の比較起点: AWS: Amazon Bedrock / AgentCore / AZURE: Azure AI Foundry / GCP: Vertex AI / Gemini Enterprise / OCI: OCI Generative AI。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
-      "study_impact": "対象: PDE, PCA, PMLE。生成AI系試験では、機能名だけでなく既存方式との使い分けと運用上の制約を確認します。",
-      "recommended_action": "成熟度、対応リージョン、データ境界、評価方法、料金を確認し、採用ADRと運用手順への影響を記録します。"
-    },
-    {
-      "id": "9ea242b04eb98005",
-      "vendor": "gcp",
-      "source": "Google Cloud Release Notes",
-      "title": "Agent Assist — Feature: Agent Assist offers sentiment analysis version 4 in General Availability (GA). Sentiment analysis v4 uses Gemini 3.5 Flash Lite to provide m",
-      "url": "https://docs.cloud.google.com/release-notes",
-      "published_at": "2026-12-17T08:00:00Z",
-      "excerpt": "Feature Agent Assist offers sentiment analysis version 4 in General Availability (GA). Sentiment analysis v4 uses Gemini 3.5 Flash Lite to provide multimodal audio and text sentiment analysis on live customer conversations with low latency and improved accuracy.",
-      "category": "genai",
-      "category_label": "生成AI",
-      "tags": [
-        "genai"
-      ],
-      "priority": "今週確認",
-      "release_stage": "ga",
-      "comparison_category": "genai",
-      "score": 55,
-      "confidence": "高",
-      "signals": [
-        "general availability",
-        "agent",
-        "gemini"
-      ],
-      "why_it_matters": "「general availability、agent、gemini」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。",
-      "design_perspective": "「general availability、agent、gemini」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。 GCPでは「project境界、global platform、managed data、SRE原則から設計する」前提で、Organization / Folder / Projectとzonal・regional・global resource scopeのどこが変わるかを確認します。",
       "operations_perspective": "Cloud Operations・Audit Logs・quotaとlaunch stage、model/API versionを確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
       "cross_cloud_context": "生成AI領域の比較起点: AWS: Amazon Bedrock / AgentCore / AZURE: Azure AI Foundry / GCP: Vertex AI / Gemini Enterprise / OCI: OCI Generative AI。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
       "study_impact": "対象: PDE, PCA, PMLE。生成AI系試験では、機能名だけでなく既存方式との使い分けと運用上の制約を確認します。",
@@ -661,6 +634,69 @@
       "recommended_action": "通信経路、名前解決、到達性、障害ドメインを図にし、同等機能との差と切戻し方法を更新します。"
     },
     {
+      "id": "3ec117d288144a30",
+      "vendor": "aws",
+      "source": "AWS What's New",
+      "title": "Amazon VPC IPAM policies now support Network Load Balancers",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/vpc-ipam-policies-support-nlb/",
+      "published_at": "2026-12-18T08:00:00Z",
+      "excerpt": "Amazon Virtual Private Cloud (VPC) IP Address Manager (IPAM) policies now let you control which public IPv4 addresses your internet-facing Network Load Balancers (NLBs) use. You can now centrally configure and enforce IP allocation strategies for NLBs across AWS accounts and AWS ",
+      "category": "network",
+      "category_label": "ネットワーク",
+      "tags": [
+        "network",
+        "security",
+        "data"
+      ],
+      "priority": "今週確認",
+      "release_stage": "update",
+      "comparison_category": "network",
+      "score": 54,
+      "confidence": "高",
+      "signals": [
+        "network",
+        "vpc",
+        "load balancer"
+      ],
+      "why_it_matters": "「network、vpc、load balancer」が検出されました。接続経路、到達性、負荷分散、名前解決またはハイブリッド接続に関わる更新です。",
+      "design_perspective": "「network、vpc、load balancer」が検出されました。接続経路、到達性、負荷分散、名前解決またはハイブリッド接続に関わる更新です。 AWSでは「service primitivesをaccount/Region境界で組み合わせる」前提で、Account / OU / Region / VPCとservice固有resource policyのどこが変わるかを確認します。",
+      "operations_perspective": "CloudWatch・CloudTrail・Configとservice quota、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
+      "cross_cloud_context": "ネットワーク領域の比較起点: AWS: VPC / Transit Gateway / PrivateLink / AZURE: VNet / Virtual WAN / Private Link / GCP: VPC / Network Connectivity Center / Private Service Connect / OCI: VCN / DRG / Private Endpoint。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
+      "study_impact": "対象: AIP-C01, SAP-C02, SCS-C03。L4/L7、公開/非公開、リージョナル/グローバルの軸で既存サービスとの違いを整理します。",
+      "recommended_action": "通信経路、名前解決、到達性、障害ドメインを図にし、同等機能との差と切戻し方法を更新します。"
+    },
+    {
+      "id": "d7d059b794a19d73",
+      "vendor": "aws",
+      "source": "AWS What's New",
+      "title": "Amazon Bedrock now supports Claude Haiku 5.5 through India geographic cross-Region inference",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-haiku-india-cris/",
+      "published_at": "2026-12-15T08:00:00Z",
+      "excerpt": "Amazon Bedrock now offers Claude Haiku 5.5 through India geographic cross-Region inference in the Asia Pacific (Mumbai) and Asia Pacific (Hyderabad) Regions. With India geographic cross-Region inference, inference requests are processed within India, helping customers in regulate",
+      "category": "genai",
+      "category_label": "生成AI",
+      "tags": [
+        "genai",
+        "cost",
+        "operations"
+      ],
+      "priority": "今週確認",
+      "release_stage": "update",
+      "comparison_category": "genai",
+      "score": 54,
+      "confidence": "高",
+      "signals": [
+        "agent",
+        "bedrock"
+      ],
+      "why_it_matters": "「agent、bedrock」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。",
+      "design_perspective": "「agent、bedrock」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。 AWSでは「service primitivesをaccount/Region境界で組み合わせる」前提で、Account / OU / Region / VPCとservice固有resource policyのどこが変わるかを確認します。",
+      "operations_perspective": "CloudWatch・CloudTrail・Configとservice quota、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
+      "cross_cloud_context": "生成AI領域の比較起点: AWS: Amazon Bedrock / AgentCore / AZURE: Azure AI Foundry / GCP: Vertex AI / Gemini Enterprise / OCI: OCI Generative AI。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
+      "study_impact": "対象: AIP-C01, SAP-C02, SCS-C03。生成AI系試験では、機能名だけでなく既存方式との使い分けと運用上の制約を確認します。",
+      "recommended_action": "成熟度、対応リージョン、データ境界、評価方法、料金を確認し、採用ADRと運用手順への影響を記録します。"
+    },
+    {
       "id": "ba4166f0cd8e3c6a",
       "vendor": "azure",
       "source": "Azure Service Updates",
@@ -718,123 +754,6 @@
       "cross_cloud_context": "生成AI領域の比較起点: AWS: Amazon Bedrock / AgentCore / AZURE: Azure AI Foundry / GCP: Vertex AI / Gemini Enterprise / OCI: OCI Generative AI。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
       "study_impact": "対象: AIP-C01, SAP-C02, SCS-C03。生成AI系試験では、機能名だけでなく既存方式との使い分けと運用上の制約を確認します。",
       "recommended_action": "成熟度、対応リージョン、データ境界、評価方法、料金を確認し、採用ADRと運用手順への影響を記録します。"
-    },
-    {
-      "id": "c9c7c2d48c71f5a3",
-      "vendor": "aws",
-      "source": "AWS What's New",
-      "title": "Amazon Connect Customer now supports automated evaluations in two new AWS Regions",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-automated-evaluations-new-aws-regions/",
-      "published_at": "2026-12-15T18:00:00Z",
-      "excerpt": "Amazon Connect Customer now supports automated performance evaluations of human and AI agents in the Africa (Cape Town) and Asia Pacific (Seoul) Regions. Managers can describe evaluation criteria in natural language, use AI to evaluate up to 100% of customer contacts, and get agg",
-      "category": "genai",
-      "category_label": "生成AI",
-      "tags": [
-        "genai"
-      ],
-      "priority": "今週確認",
-      "release_stage": "update",
-      "comparison_category": "genai",
-      "score": 53,
-      "confidence": "高",
-      "signals": [
-        "agent"
-      ],
-      "why_it_matters": "「agent」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。",
-      "design_perspective": "「agent」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。 AWSでは「service primitivesをaccount/Region境界で組み合わせる」前提で、Account / OU / Region / VPCとservice固有resource policyのどこが変わるかを確認します。",
-      "operations_perspective": "CloudWatch・CloudTrail・Configとservice quota、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
-      "cross_cloud_context": "生成AI領域の比較起点: AWS: Amazon Bedrock / AgentCore / AZURE: Azure AI Foundry / GCP: Vertex AI / Gemini Enterprise / OCI: OCI Generative AI。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
-      "study_impact": "対象: AIP-C01, SAP-C02, SCS-C03。生成AI系試験では、機能名だけでなく既存方式との使い分けと運用上の制約を確認します。",
-      "recommended_action": "成熟度、対応リージョン、データ境界、評価方法、料金を確認し、採用ADRと運用手順への影響を記録します。"
-    },
-    {
-      "id": "39a037a22565cc3c",
-      "vendor": "oci",
-      "source": "OCI Release Notes",
-      "title": "HeatWave: Monitoring and Alarms Enhanced",
-      "url": "https://docs.oracle.com/iaas/releasenotes/mysql-database/heatwave-monitoring-and-performance.htm",
-      "published_at": "2026-12-15T12:00:00Z",
-      "excerpt": "Monitoring and alarm management have been enhanced with customizable charts, recommended alarms, and integrated alarm visibility. You can now customize monitoring charts for DB systems and HeatWave clusters, create recommended alarms, and manage associated alarms directly from DB",
-      "category": "operations",
-      "category_label": "運用・信頼性",
-      "tags": [
-        "operations",
-        "data"
-      ],
-      "priority": "今週確認",
-      "release_stage": "update",
-      "comparison_category": "operations",
-      "score": 53,
-      "confidence": "高",
-      "signals": [
-        "monitor",
-        "metric"
-      ],
-      "why_it_matters": "「monitor、metric」が検出されました。可観測性、自動化、デプロイ、復旧またはスケーリングの運用負荷に影響する更新です。",
-      "design_perspective": "「monitor、metric」が検出されました。可観測性、自動化、デプロイ、復旧またはスケーリングの運用負荷に影響する更新です。 OCIでは「compartment governanceとdatabase-centered enterprise workloadを明示的に構成する」前提で、Tenancy / Compartment / Region / Availability Domain / Fault Domainのどこが変わるかを確認します。",
-      "operations_perspective": "Monitoring・Logging・Audit・Cloud GuardとDB version、shape、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
-      "cross_cloud_context": "運用・信頼性領域の比較起点: AWS: CloudWatch / CloudTrail / Config / AZURE: Azure Monitor / Activity Log / Policy / GCP: Cloud Operations / Cloud Audit Logs / OCI: Monitoring / Logging / Audit。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
-      "study_impact": "対象: OCI Architect Professional。最小運用負荷、監査可能性、再試行・ロールバックの要件語と結び付けます。",
-      "recommended_action": "SLI、ログ、失敗時動作、quota、料金を確認し、監視とランブックの変更要否を記録します。"
-    },
-    {
-      "id": "b40f6d4ba7a4cf33",
-      "vendor": "aws",
-      "source": "AWS What's New",
-      "title": "Amazon FSx for Lustre improves observability of automatic export and import with new Amazon CloudWatch metrics",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-fsx-lustre-cloudwatch-metrics/",
-      "published_at": "2026-12-15T08:00:00Z",
-      "excerpt": "Amazon FSx for Lustre now provides four additional Amazon CloudWatch metrics for automatic export and import on data repository associations (DRAs). With these metrics, you gain visibility into how many exports and imports have completed successfully, and how many failed. Amazon ",
-      "category": "operations",
-      "category_label": "運用・信頼性",
-      "tags": [
-        "operations"
-      ],
-      "priority": "今週確認",
-      "release_stage": "update",
-      "comparison_category": "operations",
-      "score": 53,
-      "confidence": "高",
-      "signals": [
-        "metric",
-        "observability"
-      ],
-      "why_it_matters": "「metric、observability」が検出されました。可観測性、自動化、デプロイ、復旧またはスケーリングの運用負荷に影響する更新です。",
-      "design_perspective": "「metric、observability」が検出されました。可観測性、自動化、デプロイ、復旧またはスケーリングの運用負荷に影響する更新です。 AWSでは「service primitivesをaccount/Region境界で組み合わせる」前提で、Account / OU / Region / VPCとservice固有resource policyのどこが変わるかを確認します。",
-      "operations_perspective": "CloudWatch・CloudTrail・Configとservice quota、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
-      "cross_cloud_context": "運用・信頼性領域の比較起点: AWS: CloudWatch / CloudTrail / Config / AZURE: Azure Monitor / Activity Log / Policy / GCP: Cloud Operations / Cloud Audit Logs / OCI: Monitoring / Logging / Audit。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
-      "study_impact": "対象: AIP-C01, SAP-C02, SCS-C03。最小運用負荷、監査可能性、再試行・ロールバックの要件語と結び付けます。",
-      "recommended_action": "SLI、ログ、失敗時動作、quota、料金を確認し、監視とランブックの変更要否を記録します。"
-    },
-    {
-      "id": "ad8354eb864d9334",
-      "vendor": "aws",
-      "source": "AWS What's New",
-      "title": "Amazon VPC Flow Logs adds support for AWS Transit Gateway NAT, routing policy, and firewall context",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/vpc-flow-logs-tgw-nat-routing-firewall/",
-      "published_at": "2026-12-15T08:00:00Z",
-      "excerpt": "Amazon VPC Flow Logs now makes it easier to operate and troubleshoot AWS Transit Gateway networks. To give you visibility into Transit Gateway's newest capabilities: 1:1 NAT , policy-based routing , and context sharing with firewalls , VPC Flow Logs adds four new fields. Two show",
-      "category": "network",
-      "category_label": "ネットワーク",
-      "tags": [
-        "network",
-        "security"
-      ],
-      "priority": "今週確認",
-      "release_stage": "update",
-      "comparison_category": "network",
-      "score": 53,
-      "confidence": "高",
-      "signals": [
-        "network",
-        "vpc"
-      ],
-      "why_it_matters": "「network、vpc」が検出されました。接続経路、到達性、負荷分散、名前解決またはハイブリッド接続に関わる更新です。",
-      "design_perspective": "「network、vpc」が検出されました。接続経路、到達性、負荷分散、名前解決またはハイブリッド接続に関わる更新です。 AWSでは「service primitivesをaccount/Region境界で組み合わせる」前提で、Account / OU / Region / VPCとservice固有resource policyのどこが変わるかを確認します。",
-      "operations_perspective": "CloudWatch・CloudTrail・Configとservice quota、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
-      "cross_cloud_context": "ネットワーク領域の比較起点: AWS: VPC / Transit Gateway / PrivateLink / AZURE: VNet / Virtual WAN / Private Link / GCP: VPC / Network Connectivity Center / Private Service Connect / OCI: VCN / DRG / Private Endpoint。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
-      "study_impact": "対象: AIP-C01, SAP-C02, SCS-C03。L4/L7、公開/非公開、リージョナル/グローバルの軸で既存サービスとの違いを整理します。",
-      "recommended_action": "通信経路、名前解決、到達性、障害ドメインを図にし、同等機能との差と切戻し方法を更新します。"
     },
     {
       "id": "2b1b4053949730d4",
@@ -928,6 +847,38 @@
       "recommended_action": "SLI、ログ、失敗時動作、quota、料金を確認し、監視とランブックの変更要否を記録します。"
     },
     {
+      "id": "e0d6c692defe17bc",
+      "vendor": "oci",
+      "source": "OCI Release Notes",
+      "title": "Resource Analytics - December 2026",
+      "url": "https://docs.oracle.com/iaas/releasenotes/resource-analytics/resource-analytics-v2-10.htm",
+      "published_at": "2026-12-18T12:00:00Z",
+      "excerpt": "Release 2.10 expands ADW resource coverage across migration, compute, database, networking, AI, and other OCI services. The documented scope includes Cloud Migrations and NoSQL Database resources, additional resource views for existing services, and archival configuration details",
+      "category": "data",
+      "category_label": "データ",
+      "tags": [
+        "data",
+        "genai",
+        "network"
+      ],
+      "priority": "今週確認",
+      "release_stage": "update",
+      "comparison_category": "data",
+      "score": 52,
+      "confidence": "高",
+      "signals": [
+        "database",
+        "analytics",
+        "sql"
+      ],
+      "why_it_matters": "「database、analytics、sql」が検出されました。保存、処理、検索、移行の選択肢または性能・運用特性に関わる更新です。",
+      "design_perspective": "「database、analytics、sql」が検出されました。保存、処理、検索、移行の選択肢または性能・運用特性に関わる更新です。 OCIでは「compartment governanceとdatabase-centered enterprise workloadを明示的に構成する」前提で、Tenancy / Compartment / Region / Availability Domain / Fault Domainのどこが変わるかを確認します。",
+      "operations_perspective": "Monitoring・Logging・Audit・Cloud GuardとDB version、shape、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
+      "cross_cloud_context": "データ領域の比較起点: AWS: S3 / Glue / Redshift / Aurora / AZURE: ADLS / Fabric / Azure SQL / GCP: Cloud Storage / BigQuery / Spanner / OCI: Object Storage / Autonomous Database / MySQL HeatWave。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
+      "study_impact": "対象: OCI Architect Professional。データ系試験では、整合性・レイテンシ・スケーリング・運用負荷のトレードオフとして整理します。",
+      "recommended_action": "対象ワークロード、整合性、上限、互換性、移行と復旧方法を確認し、データ設計の差分をADRへ反映します。"
+    },
+    {
       "id": "b04ba3c65730d5b8",
       "vendor": "oci",
       "source": "OCI Release Notes",
@@ -955,36 +906,6 @@
       "cross_cloud_context": "データ領域の比較起点: AWS: S3 / Glue / Redshift / Aurora / AZURE: ADLS / Fabric / Azure SQL / GCP: Cloud Storage / BigQuery / Spanner / OCI: Object Storage / Autonomous Database / MySQL HeatWave。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
       "study_impact": "対象: OCI Architect Professional。データ系試験では、整合性・レイテンシ・スケーリング・運用負荷のトレードオフとして整理します。",
       "recommended_action": "対象ワークロード、整合性、上限、互換性、移行と復旧方法を確認し、データ設計の差分をADRへ反映します。"
-    },
-    {
-      "id": "e0b09bd0227e83ee",
-      "vendor": "aws",
-      "source": "AWS What's New",
-      "title": "AWS Direct Connect announces new location near Santiago, Chile",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-direct-connect-santiago-scala/",
-      "published_at": "2026-12-15T17:00:00Z",
-      "excerpt": "Today, AWS announced a new AWS Direct Connect location at the Scala Data Centers Huechuraba campus near Santiago, Chile. This is the second Direct Connect location in Chile. From this location, you can establish private, direct network access to all public AWS Regions (except tho",
-      "category": "network",
-      "category_label": "ネットワーク",
-      "tags": [
-        "network",
-        "security"
-      ],
-      "priority": "今週確認",
-      "release_stage": "update",
-      "comparison_category": "network",
-      "score": 52,
-      "confidence": "高",
-      "signals": [
-        "network",
-        "direct connect"
-      ],
-      "why_it_matters": "「network、direct connect」が検出されました。接続経路、到達性、負荷分散、名前解決またはハイブリッド接続に関わる更新です。",
-      "design_perspective": "「network、direct connect」が検出されました。接続経路、到達性、負荷分散、名前解決またはハイブリッド接続に関わる更新です。 AWSでは「service primitivesをaccount/Region境界で組み合わせる」前提で、Account / OU / Region / VPCとservice固有resource policyのどこが変わるかを確認します。",
-      "operations_perspective": "CloudWatch・CloudTrail・Configとservice quota、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
-      "cross_cloud_context": "ネットワーク領域の比較起点: AWS: VPC / Transit Gateway / PrivateLink / AZURE: VNet / Virtual WAN / Private Link / GCP: VPC / Network Connectivity Center / Private Service Connect / OCI: VCN / DRG / Private Endpoint。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
-      "study_impact": "対象: AIP-C01, SAP-C02, SCS-C03。L4/L7、公開/非公開、リージョナル/グローバルの軸で既存サービスとの違いを整理します。",
-      "recommended_action": "通信経路、名前解決、到達性、障害ドメインを図にし、同等機能との差と切戻し方法を更新します。"
     },
     {
       "id": "b8d3feae046a28c3",
@@ -1017,35 +938,62 @@
       "recommended_action": "成熟度、対応リージョン、データ境界、評価方法、料金を確認し、採用ADRと運用手順への影響を記録します。"
     },
     {
-      "id": "ecd89ceed4c49ffe",
-      "vendor": "aws",
-      "source": "AWS What's New",
-      "title": "AWS Cost Categories now supports Amazon Bedrock product attributes",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-cost-categories-amazon-bedrock/",
-      "published_at": "2026-12-15T14:37:00Z",
-      "excerpt": "AWS Cost Categories now supports Amazon Bedrock product attributes in cost category rules, so you can assign Bedrock costs by model, model provider, inference type, and feature. These are the same attributes available in AWS Cost Explorer, AWS Budgets, and AWS Cost Management Das",
-      "category": "cost",
-      "category_label": "コスト",
+      "id": "daf9dc653ce0508e",
+      "vendor": "oci",
+      "source": "OCI Release Notes",
+      "title": "Smart model router adds more ways to select regions for model calls",
+      "url": "https://docs.oracle.com/iaas/releasenotes/generative-ai/smart-model-router-preferred-regions.htm",
+      "published_at": "2026-12-18T12:00:00Z",
+      "excerpt": "OCI Generative AI expands smart model router with more ways to select the allowed OCI regions for on-demand model calls. Previously, a routing profile specified one model and its target regions. You can now: Specify the allowed regions in a request header without creating a profi",
+      "category": "genai",
+      "category_label": "生成AI",
       "tags": [
-        "cost",
         "genai"
       ],
       "priority": "記録のみ",
       "release_stage": "update",
-      "comparison_category": "cost",
+      "comparison_category": "genai",
       "score": 51,
       "confidence": "高",
       "signals": [
-        "bedrock",
-        "cost",
-        "budget"
+        "generative ai",
+        "embedding"
       ],
-      "why_it_matters": "「bedrock、cost、budget」が検出されました。継続費用または価格性能比を変える可能性がある更新です。",
-      "design_perspective": "「bedrock、cost、budget」が検出されました。継続費用または価格性能比を変える可能性がある更新です。 AWSでは「service primitivesをaccount/Region境界で組み合わせる」前提で、Account / OU / Region / VPCとservice固有resource policyのどこが変わるかを確認します。",
+      "why_it_matters": "「generative ai、embedding」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。",
+      "design_perspective": "「generative ai、embedding」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。 OCIでは「compartment governanceとdatabase-centered enterprise workloadを明示的に構成する」前提で、Tenancy / Compartment / Region / Availability Domain / Fault Domainのどこが変わるかを確認します。",
+      "operations_perspective": "Monitoring・Logging・Audit・Cloud GuardとDB version、shape、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
+      "cross_cloud_context": "生成AI領域の比較起点: AWS: Amazon Bedrock / AgentCore / AZURE: Azure AI Foundry / GCP: Vertex AI / Gemini Enterprise / OCI: OCI Generative AI。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
+      "study_impact": "対象: OCI Architect Professional。生成AI系試験では、機能名だけでなく既存方式との使い分けと運用上の制約を確認します。",
+      "recommended_action": "成熟度、対応リージョン、データ境界、評価方法、料金を確認し、採用ADRと運用手順への影響を記録します。"
+    },
+    {
+      "id": "d620758bc7938db1",
+      "vendor": "aws",
+      "source": "AWS What's New",
+      "title": "Amazon Bedrock adds Claude Opus 5.5 in-region support in South Korea (Seoul)",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/bedrock-claude-opus-5-5-seoul/",
+      "published_at": "2026-12-18T08:00:00Z",
+      "excerpt": "Amazon Bedrock now adds in-region inference support for Claude Opus 5.5 in the Asia Pacific (Seoul) Region. Customers in regulated industries, including financial services, healthcare, and the public sector, can now use Anthropic's most capable Opus model while keeping inference ",
+      "category": "genai",
+      "category_label": "生成AI",
+      "tags": [
+        "genai",
+        "cost"
+      ],
+      "priority": "記録のみ",
+      "release_stage": "update",
+      "comparison_category": "genai",
+      "score": 51,
+      "confidence": "高",
+      "signals": [
+        "bedrock"
+      ],
+      "why_it_matters": "「bedrock」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。",
+      "design_perspective": "「bedrock」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。 AWSでは「service primitivesをaccount/Region境界で組み合わせる」前提で、Account / OU / Region / VPCとservice固有resource policyのどこが変わるかを確認します。",
       "operations_perspective": "CloudWatch・CloudTrail・Configとservice quota、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
-      "cross_cloud_context": "コスト領域の比較起点: AWS: Cost Explorer / Savings Plans / AZURE: Cost Management / Reservations / GCP: Cloud Billing / CUD / OCI: Cost Analysis / Universal Credits。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
-      "study_impact": "対象: AIP-C01, SAP-C02, SCS-C03。オンデマンド、予約・コミット、バッチ、サーバーレスの利用率別トレードオフを整理します。",
-      "recommended_action": "料金表、commitment、データ転送、運用工数を確認し、代表ワークロードで総費用差を試算します。"
+      "cross_cloud_context": "生成AI領域の比較起点: AWS: Amazon Bedrock / AgentCore / AZURE: Azure AI Foundry / GCP: Vertex AI / Gemini Enterprise / OCI: OCI Generative AI。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
+      "study_impact": "対象: AIP-C01, SAP-C02, SCS-C03。生成AI系試験では、機能名だけでなく既存方式との使い分けと運用上の制約を確認します。",
+      "recommended_action": "成熟度、対応リージョン、データ境界、評価方法、料金を確認し、採用ADRと運用手順への影響を記録します。"
     },
     {
       "id": "f2b29d364c528b23",
@@ -1140,81 +1088,17 @@
       "recommended_action": "既存構成への適用範囲、既定値、監査証跡を確認し、必要なら統制と例外手順を更新します。"
     },
     {
-      "id": "e8897e306be6ebf6",
-      "vendor": "azure",
-      "source": "Azure Service Updates",
-      "title": "[Launched] Generally Available: Measure Synchronization Lag for Azure SQL Database Geo Replicas in the Azure Portal",
-      "url": "https://azure.microsoft.com/updates?id=583252",
-      "published_at": "2026-12-15T19:03:39Z",
-      "excerpt": "Use the *replication_lag_seconds* metric in Azure Monitor to determine the length of time a secondary lags behind the primary database.Learn more.",
-      "category": "operations",
-      "category_label": "運用・信頼性",
-      "tags": [
-        "operations",
-        "data"
-      ],
-      "priority": "記録のみ",
-      "release_stage": "ga",
-      "comparison_category": "operations",
-      "score": 50,
-      "confidence": "高",
-      "signals": [
-        "generally available",
-        "monitor",
-        "metric"
-      ],
-      "why_it_matters": "「generally available、monitor、metric」が検出されました。可観測性、自動化、デプロイ、復旧またはスケーリングの運用負荷に影響する更新です。",
-      "design_perspective": "「generally available、monitor、metric」が検出されました。可観測性、自動化、デプロイ、復旧またはスケーリングの運用負荷に影響する更新です。 AZUREでは「Entra・ARM・Policyによるenterprise control planeへworkloadを統合する」前提で、Entra tenant / Management Group / Subscription / Resource Groupのどこが変わるかを確認します。",
-      "operations_perspective": "Azure Monitor・Activity Log・PolicyとSKU/API version、subscription展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
-      "cross_cloud_context": "運用・信頼性領域の比較起点: AWS: CloudWatch / CloudTrail / Config / AZURE: Azure Monitor / Activity Log / Policy / GCP: Cloud Operations / Cloud Audit Logs / OCI: Monitoring / Logging / Audit。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
-      "study_impact": "対象: AZ-305, SC-100, AZ-700。最小運用負荷、監査可能性、再試行・ロールバックの要件語と結び付けます。",
-      "recommended_action": "SLI、ログ、失敗時動作、quota、料金を確認し、監視とランブックの変更要否を記録します。"
-    },
-    {
-      "id": "3d85664355921196",
+      "id": "c9c7c2d48c71f5a3",
       "vendor": "aws",
       "source": "AWS What's New",
-      "title": "AWS Quick extends trusted identity propagation to IAM-federated users",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-extends-trusted-identity-propagation-iam-federated-users/",
-      "published_at": "2026-12-15T18:52:00Z",
-      "excerpt": "AWS Quick now supports trusted identity propagation for IAM-federated users. When users query data through the Amazon Redshift and Amazon Athena connectors, or retrieve content from Amazon Bedrock managed knowledge bases, Quick passes each user's identity with the request, and AW",
-      "category": "data",
-      "category_label": "データ",
-      "tags": [
-        "data",
-        "security",
-        "genai"
-      ],
-      "priority": "記録のみ",
-      "release_stage": "update",
-      "comparison_category": "data",
-      "score": 50,
-      "confidence": "高",
-      "signals": [
-        "bedrock",
-        "analytics",
-        "redshift"
-      ],
-      "why_it_matters": "「bedrock、analytics、redshift」が検出されました。保存、処理、検索、移行の選択肢または性能・運用特性に関わる更新です。",
-      "design_perspective": "「bedrock、analytics、redshift」が検出されました。保存、処理、検索、移行の選択肢または性能・運用特性に関わる更新です。 AWSでは「service primitivesをaccount/Region境界で組み合わせる」前提で、Account / OU / Region / VPCとservice固有resource policyのどこが変わるかを確認します。",
-      "operations_perspective": "CloudWatch・CloudTrail・Configとservice quota、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
-      "cross_cloud_context": "データ領域の比較起点: AWS: S3 / Glue / Redshift / Aurora / AZURE: ADLS / Fabric / Azure SQL / GCP: Cloud Storage / BigQuery / Spanner / OCI: Object Storage / Autonomous Database / MySQL HeatWave。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
-      "study_impact": "対象: AIP-C01, SAP-C02, SCS-C03。データ系試験では、整合性・レイテンシ・スケーリング・運用負荷のトレードオフとして整理します。",
-      "recommended_action": "対象ワークロード、整合性、上限、互換性、移行と復旧方法を確認し、データ設計の差分をADRへ反映します。"
-    },
-    {
-      "id": "059ce25d490f7506",
-      "vendor": "aws",
-      "source": "AWS What's New",
-      "title": "Amazon Neptune announces NeptuneMemory, open source persistent memory for AI agents",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/neptunememory-amazon-neptune/",
-      "published_at": "2026-12-10T17:07:00Z",
-      "excerpt": "Today we are announcing the release of NeptuneMemory, an open source, graph-based memory system that gives AI agents long-term memory across sessions, teams, and projects. Most agents start every session from nothing. They repeat mistakes, lose the reasons behind decisions, and c",
+      "title": "Amazon Connect Customer now supports automated evaluations in two new AWS Regions",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-connect-customer-automated-evaluations-new-aws-regions/",
+      "published_at": "2026-12-15T18:00:00Z",
+      "excerpt": "Amazon Connect Customer now supports automated performance evaluations of human and AI agents in the Africa (Cape Town) and Asia Pacific (Seoul) Regions. Managers can describe evaluation criteria in natural language, use AI to evaluate up to 100% of customer contacts, and get agg",
       "category": "genai",
       "category_label": "生成AI",
       "tags": [
-        "genai",
-        "data"
+        "genai"
       ],
       "priority": "記録のみ",
       "release_stage": "update",
@@ -1230,6 +1114,95 @@
       "cross_cloud_context": "生成AI領域の比較起点: AWS: Amazon Bedrock / AgentCore / AZURE: Azure AI Foundry / GCP: Vertex AI / Gemini Enterprise / OCI: OCI Generative AI。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
       "study_impact": "対象: AIP-C01, SAP-C02, SCS-C03。生成AI系試験では、機能名だけでなく既存方式との使い分けと運用上の制約を確認します。",
       "recommended_action": "成熟度、対応リージョン、データ境界、評価方法、料金を確認し、採用ADRと運用手順への影響を記録します。"
+    },
+    {
+      "id": "39a037a22565cc3c",
+      "vendor": "oci",
+      "source": "OCI Release Notes",
+      "title": "HeatWave: Monitoring and Alarms Enhanced",
+      "url": "https://docs.oracle.com/iaas/releasenotes/mysql-database/heatwave-monitoring-and-performance.htm",
+      "published_at": "2026-12-15T12:00:00Z",
+      "excerpt": "Monitoring and alarm management have been enhanced with customizable charts, recommended alarms, and integrated alarm visibility. You can now customize monitoring charts for DB systems and HeatWave clusters, create recommended alarms, and manage associated alarms directly from DB",
+      "category": "operations",
+      "category_label": "運用・信頼性",
+      "tags": [
+        "operations",
+        "data"
+      ],
+      "priority": "記録のみ",
+      "release_stage": "update",
+      "comparison_category": "operations",
+      "score": 50,
+      "confidence": "高",
+      "signals": [
+        "monitor",
+        "metric"
+      ],
+      "why_it_matters": "「monitor、metric」が検出されました。可観測性、自動化、デプロイ、復旧またはスケーリングの運用負荷に影響する更新です。",
+      "design_perspective": "「monitor、metric」が検出されました。可観測性、自動化、デプロイ、復旧またはスケーリングの運用負荷に影響する更新です。 OCIでは「compartment governanceとdatabase-centered enterprise workloadを明示的に構成する」前提で、Tenancy / Compartment / Region / Availability Domain / Fault Domainのどこが変わるかを確認します。",
+      "operations_perspective": "Monitoring・Logging・Audit・Cloud GuardとDB version、shape、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
+      "cross_cloud_context": "運用・信頼性領域の比較起点: AWS: CloudWatch / CloudTrail / Config / AZURE: Azure Monitor / Activity Log / Policy / GCP: Cloud Operations / Cloud Audit Logs / OCI: Monitoring / Logging / Audit。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
+      "study_impact": "対象: OCI Architect Professional。最小運用負荷、監査可能性、再試行・ロールバックの要件語と結び付けます。",
+      "recommended_action": "SLI、ログ、失敗時動作、quota、料金を確認し、監視とランブックの変更要否を記録します。"
+    },
+    {
+      "id": "b40f6d4ba7a4cf33",
+      "vendor": "aws",
+      "source": "AWS What's New",
+      "title": "Amazon FSx for Lustre improves observability of automatic export and import with new Amazon CloudWatch metrics",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-fsx-lustre-cloudwatch-metrics/",
+      "published_at": "2026-12-15T08:00:00Z",
+      "excerpt": "Amazon FSx for Lustre now provides four additional Amazon CloudWatch metrics for automatic export and import on data repository associations (DRAs). With these metrics, you gain visibility into how many exports and imports have completed successfully, and how many failed. Amazon ",
+      "category": "operations",
+      "category_label": "運用・信頼性",
+      "tags": [
+        "operations"
+      ],
+      "priority": "記録のみ",
+      "release_stage": "update",
+      "comparison_category": "operations",
+      "score": 50,
+      "confidence": "高",
+      "signals": [
+        "metric",
+        "observability"
+      ],
+      "why_it_matters": "「metric、observability」が検出されました。可観測性、自動化、デプロイ、復旧またはスケーリングの運用負荷に影響する更新です。",
+      "design_perspective": "「metric、observability」が検出されました。可観測性、自動化、デプロイ、復旧またはスケーリングの運用負荷に影響する更新です。 AWSでは「service primitivesをaccount/Region境界で組み合わせる」前提で、Account / OU / Region / VPCとservice固有resource policyのどこが変わるかを確認します。",
+      "operations_perspective": "CloudWatch・CloudTrail・Configとservice quota、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
+      "cross_cloud_context": "運用・信頼性領域の比較起点: AWS: CloudWatch / CloudTrail / Config / AZURE: Azure Monitor / Activity Log / Policy / GCP: Cloud Operations / Cloud Audit Logs / OCI: Monitoring / Logging / Audit。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
+      "study_impact": "対象: AIP-C01, SAP-C02, SCS-C03。最小運用負荷、監査可能性、再試行・ロールバックの要件語と結び付けます。",
+      "recommended_action": "SLI、ログ、失敗時動作、quota、料金を確認し、監視とランブックの変更要否を記録します。"
+    },
+    {
+      "id": "ad8354eb864d9334",
+      "vendor": "aws",
+      "source": "AWS What's New",
+      "title": "Amazon VPC Flow Logs adds support for AWS Transit Gateway NAT, routing policy, and firewall context",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/vpc-flow-logs-tgw-nat-routing-firewall/",
+      "published_at": "2026-12-15T08:00:00Z",
+      "excerpt": "Amazon VPC Flow Logs now makes it easier to operate and troubleshoot AWS Transit Gateway networks. To give you visibility into Transit Gateway's newest capabilities: 1:1 NAT , policy-based routing , and context sharing with firewalls , VPC Flow Logs adds four new fields. Two show",
+      "category": "network",
+      "category_label": "ネットワーク",
+      "tags": [
+        "network",
+        "security"
+      ],
+      "priority": "記録のみ",
+      "release_stage": "update",
+      "comparison_category": "network",
+      "score": 50,
+      "confidence": "高",
+      "signals": [
+        "network",
+        "vpc"
+      ],
+      "why_it_matters": "「network、vpc」が検出されました。接続経路、到達性、負荷分散、名前解決またはハイブリッド接続に関わる更新です。",
+      "design_perspective": "「network、vpc」が検出されました。接続経路、到達性、負荷分散、名前解決またはハイブリッド接続に関わる更新です。 AWSでは「service primitivesをaccount/Region境界で組み合わせる」前提で、Account / OU / Region / VPCとservice固有resource policyのどこが変わるかを確認します。",
+      "operations_perspective": "CloudWatch・CloudTrail・Configとservice quota、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
+      "cross_cloud_context": "ネットワーク領域の比較起点: AWS: VPC / Transit Gateway / PrivateLink / AZURE: VNet / Virtual WAN / Private Link / GCP: VPC / Network Connectivity Center / Private Service Connect / OCI: VCN / DRG / Private Endpoint。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
+      "study_impact": "対象: AIP-C01, SAP-C02, SCS-C03。L4/L7、公開/非公開、リージョナル/グローバルの軸で既存サービスとの違いを整理します。",
+      "recommended_action": "通信経路、名前解決、到達性、障害ドメインを図にし、同等機能との差と切戻し方法を更新します。"
     },
     {
       "id": "942350f5968fd710",
@@ -1260,6 +1233,34 @@
       "recommended_action": "SLI、ログ、失敗時動作、quota、料金を確認し、監視とランブックの変更要否を記録します。"
     },
     {
+      "id": "dba4d408e04fddc3",
+      "vendor": "aws",
+      "source": "AWS What's New",
+      "title": "Amazon SES now supports automatic domain verification with Domain Connect",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ses-supports-domain-connect/",
+      "published_at": "2026-12-18T08:00:00Z",
+      "excerpt": "Amazon Simple Email Service (SES) now supports domain verification using Domain Connect, an open protocol being adopted by the top DNS providers that enables providers to apply DNS records on a customer’s behalf. Previously, verifying a sending domain required customers to manual",
+      "category": "network",
+      "category_label": "ネットワーク",
+      "tags": [
+        "network"
+      ],
+      "priority": "記録のみ",
+      "release_stage": "update",
+      "comparison_category": "network",
+      "score": 49,
+      "confidence": "中",
+      "signals": [
+        "dns"
+      ],
+      "why_it_matters": "「dns」が検出されました。接続経路、到達性、負荷分散、名前解決またはハイブリッド接続に関わる更新です。",
+      "design_perspective": "「dns」が検出されました。接続経路、到達性、負荷分散、名前解決またはハイブリッド接続に関わる更新です。 AWSでは「service primitivesをaccount/Region境界で組み合わせる」前提で、Account / OU / Region / VPCとservice固有resource policyのどこが変わるかを確認します。",
+      "operations_perspective": "CloudWatch・CloudTrail・Configとservice quota、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
+      "cross_cloud_context": "ネットワーク領域の比較起点: AWS: VPC / Transit Gateway / PrivateLink / AZURE: VNet / Virtual WAN / Private Link / GCP: VPC / Network Connectivity Center / Private Service Connect / OCI: VCN / DRG / Private Endpoint。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
+      "study_impact": "対象: AIP-C01, SAP-C02, SCS-C03。L4/L7、公開/非公開、リージョナル/グローバルの軸で既存サービスとの違いを整理します。",
+      "recommended_action": "通信経路、名前解決、到達性、障害ドメインを図にし、同等機能との差と切戻し方法を更新します。"
+    },
+    {
       "id": "13974b5f6ee7de0d",
       "vendor": "azure",
       "source": "Azure Service Updates",
@@ -1288,6 +1289,34 @@
       "cross_cloud_context": "データ領域の比較起点: AWS: S3 / Glue / Redshift / Aurora / AZURE: ADLS / Fabric / Azure SQL / GCP: Cloud Storage / BigQuery / Spanner / OCI: Object Storage / Autonomous Database / MySQL HeatWave。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
       "study_impact": "対象: AZ-305, SC-100, AZ-700。データ系試験では、整合性・レイテンシ・スケーリング・運用負荷のトレードオフとして整理します。",
       "recommended_action": "対象ワークロード、整合性、上限、互換性、移行と復旧方法を確認し、データ設計の差分をADRへ反映します。"
+    },
+    {
+      "id": "94ca3cdcac22317b",
+      "vendor": "aws",
+      "source": "AWS What's New",
+      "title": "AWS Security Hub now includes core capabilities at no additional charge",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/security-hub-core-capabilities-no-cost/",
+      "published_at": "2026-12-16T14:00:00Z",
+      "excerpt": "AWS Security Hub now offers a core set of capabilities at no additional charge. You no longer need the Security Hub Essentials plan to use Security Hub. Enable Security Hub to view, triage and respond to findings from the AWS security services you use in one place. Add the Essent",
+      "category": "security",
+      "category_label": "セキュリティ",
+      "tags": [
+        "security"
+      ],
+      "priority": "記録のみ",
+      "release_stage": "update",
+      "comparison_category": "security",
+      "score": 49,
+      "confidence": "中",
+      "signals": [
+        "security"
+      ],
+      "why_it_matters": "「security」が検出されました。権限境界、データ保護、プライベート接続または監査設計を変える可能性があります。",
+      "design_perspective": "「security」が検出されました。権限境界、データ保護、プライベート接続または監査設計を変える可能性があります。 AWSでは「service primitivesをaccount/Region境界で組み合わせる」前提で、Account / OU / Region / VPCとservice固有resource policyのどこが変わるかを確認します。",
+      "operations_perspective": "CloudWatch・CloudTrail・Configとservice quota、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
+      "cross_cloud_context": "セキュリティ領域の比較起点: AWS: Security Hub / GuardDuty / IAM / AZURE: Defender for Cloud / Entra / Policy / GCP: Security Command Center / Cloud IAM / OCI: Cloud Guard / Security Zones / IAM。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
+      "study_impact": "対象: AIP-C01, SAP-C02, SCS-C03。IAM・暗号化・ネットワーク境界のどの層で効く統制かを整理すると、横断的な設計問題に効きます。",
+      "recommended_action": "既存構成への適用範囲、既定値、監査証跡を確認し、必要なら統制と例外手順を更新します。"
     },
     {
       "id": "ce4a5b9ddb7218e7",
@@ -1444,94 +1473,62 @@
       "recommended_action": "通信経路、名前解決、到達性、障害ドメインを図にし、同等機能との差と切戻し方法を更新します。"
     },
     {
-      "id": "7b3e2e58b1227946",
-      "vendor": "oci",
-      "source": "OCI Release Notes",
-      "title": "Add ZPR Deny statements for explicit resource protection",
-      "url": "https://docs.oracle.com/iaas/releasenotes/zero-trust-packet-routing/add-zpr-deny-statements-for-explicit-resource-protection.htm",
-      "published_at": "2026-12-10T12:00:00Z",
-      "excerpt": "Zero Trust Packet Routing (ZPR) policy statements now support deny commands. Use deny commands to block traffic between your workloads and specified systems, restrict traffic on specified ports or protocols, or disrupt existing connections that you no longer want to allow. View d",
-      "category": "network",
-      "category_label": "ネットワーク",
+      "id": "2bfc125db2f7e920",
+      "vendor": "azure",
+      "source": "Azure Service Updates",
+      "title": "[In preview] Generally Available: Customize backup retention from 1 to 35 days in Azure HorizonDB",
+      "url": "https://azure.microsoft.com/updates?id=574163",
+      "published_at": "2026-11-17T23:46:26Z",
+      "excerpt": "You can now configure backup retention for your Azure HorizonDB deployments from 1 to 35 days, giving you greater flexibility to align backup retention with your application and data protection requirements. Choose the retention period that best fits you",
+      "category": "operations",
+      "category_label": "運用・信頼性",
       "tags": [
-        "network"
-      ],
-      "priority": "記録のみ",
-      "release_stage": "update",
-      "comparison_category": "network",
-      "score": 46,
-      "confidence": "高",
-      "signals": [
-        "network",
-        "vcn"
-      ],
-      "why_it_matters": "「network、vcn」が検出されました。接続経路、到達性、負荷分散、名前解決またはハイブリッド接続に関わる更新です。",
-      "design_perspective": "「network、vcn」が検出されました。接続経路、到達性、負荷分散、名前解決またはハイブリッド接続に関わる更新です。 OCIでは「compartment governanceとdatabase-centered enterprise workloadを明示的に構成する」前提で、Tenancy / Compartment / Region / Availability Domain / Fault Domainのどこが変わるかを確認します。",
-      "operations_perspective": "Monitoring・Logging・Audit・Cloud GuardとDB version、shape、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
-      "cross_cloud_context": "ネットワーク領域の比較起点: AWS: VPC / Transit Gateway / PrivateLink / AZURE: VNet / Virtual WAN / Private Link / GCP: VPC / Network Connectivity Center / Private Service Connect / OCI: VCN / DRG / Private Endpoint。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
-      "study_impact": "対象: OCI Architect Professional。L4/L7、公開/非公開、リージョナル/グローバルの軸で既存サービスとの違いを整理します。",
-      "recommended_action": "通信経路、名前解決、到達性、障害ドメインを図にし、同等機能との差と切戻し方法を更新します。"
-    },
-    {
-      "id": "1a4015a483cb842c",
-      "vendor": "oci",
-      "source": "OCI Release Notes",
-      "title": "ApplyGuardrails API available in Oracle US Government Cloud and Oracle US Defense Cloud",
-      "url": "https://docs.oracle.com/iaas/releasenotes/generative-ai/ai-guardrails-government.htm",
-      "published_at": "2026-11-19T12:00:00Z",
-      "excerpt": "The ApplyGuardrails API in OCI Generative AI is now available in the US Gov West (Phoenix) region in Oracle US Government Cloud (OC2) and the US DoD West (Phoenix) region in Oracle US Defense Cloud (OC3). Use the API to evaluate content and return guardrail results. Your applicat",
-      "category": "certification",
-      "category_label": "資格・学習",
-      "tags": [
-        "genai",
-        "certification"
+        "operations"
       ],
       "priority": "記録のみ",
       "release_stage": "ga",
-      "comparison_category": "genai",
-      "score": 46,
+      "comparison_category": "operations",
+      "score": 48,
       "confidence": "高",
       "signals": [
-        "now available",
-        "exam",
-        "guardrails",
-        "generative ai"
+        "generally available",
+        "deployment",
+        "backup"
       ],
-      "why_it_matters": "「now available、exam、guardrails、generative ai」が検出されました。試験範囲、受験期限、教材の鮮度または資格ロードマップに直接影響する更新です。",
-      "design_perspective": "「now available、exam、guardrails、generative ai」が検出されました。試験範囲、受験期限、教材の鮮度または資格ロードマップに直接影響する更新です。 OCIでは「compartment governanceとdatabase-centered enterprise workloadを明示的に構成する」前提で、Tenancy / Compartment / Region / Availability Domain / Fault Domainのどこが変わるかを確認します。",
-      "operations_perspective": "Monitoring・Logging・Audit・Cloud GuardとDB version、shape、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
-      "cross_cloud_context": "生成AI領域の比較起点: AWS: Amazon Bedrock / AgentCore / AZURE: Azure AI Foundry / GCP: Vertex AI / Gemini Enterprise / OCI: OCI Generative AI。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
-      "study_impact": "対象: OCI Architect Professional。現行の試験ガイドと教材の差分を確認し、廃止日や改定日から逆算して学習順を調整します。",
-      "recommended_action": "公式試験ページを開き、コード、変更日、登録期限を確認します。"
+      "why_it_matters": "「generally available、deployment、backup」が検出されました。可観測性、自動化、デプロイ、復旧またはスケーリングの運用負荷に影響する更新です。",
+      "design_perspective": "「generally available、deployment、backup」が検出されました。可観測性、自動化、デプロイ、復旧またはスケーリングの運用負荷に影響する更新です。 AZUREでは「Entra・ARM・Policyによるenterprise control planeへworkloadを統合する」前提で、Entra tenant / Management Group / Subscription / Resource Groupのどこが変わるかを確認します。",
+      "operations_perspective": "Azure Monitor・Activity Log・PolicyとSKU/API version、subscription展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
+      "cross_cloud_context": "運用・信頼性領域の比較起点: AWS: CloudWatch / CloudTrail / Config / AZURE: Azure Monitor / Activity Log / Policy / GCP: Cloud Operations / Cloud Audit Logs / OCI: Monitoring / Logging / Audit。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
+      "study_impact": "対象: AZ-305, SC-100, AZ-700。最小運用負荷、監査可能性、再試行・ロールバックの要件語と結び付けます。",
+      "recommended_action": "SLI、ログ、失敗時動作、quota、料金を確認し、監視とランブックの変更要否を記録します。"
     },
     {
-      "id": "0c0ead7d63a9bf08",
+      "id": "db6bf7c6b183977a",
       "vendor": "oci",
       "source": "OCI Release Notes",
-      "title": "HeatWave: MySQL Log Export to OCI Log Analytics Now Supported on HA DB Systems",
-      "url": "https://docs.oracle.com/iaas/releasenotes/mysql-database/heatwave-logs-oci-loganalytics-ha.htm",
-      "published_at": "2026-11-18T12:00:00Z",
-      "excerpt": "You can now send MySQL logs from a high availability (HA) DB system to the Oracle Cloud Infrastructure (OCI) Log Analytics service. For more information, see MySQL Telemetry and OCI Log Analytics .",
-      "category": "data",
-      "category_label": "データ",
+      "title": "New tutorial: Use Cursor with LiteLLM on OCI Generative AI",
+      "url": "https://docs.oracle.com/iaas/releasenotes/generative-ai/cursor-litellm-tutorial.htm",
+      "published_at": "2026-12-17T12:00:00Z",
+      "excerpt": "A new tutorial for OCI Generative AI shows how to connect Cursor to a LiteLLM gateway running on OCI Generative AI Hosted Applications and chat with an OCI model. The tutorial builds on Deploy LiteLLM on OCI Generative AI Hosted Applications . It includes a reference architecture",
+      "category": "genai",
+      "category_label": "生成AI",
       "tags": [
-        "data"
+        "genai"
       ],
       "priority": "記録のみ",
       "release_stage": "update",
-      "comparison_category": "data",
-      "score": 46,
+      "comparison_category": "genai",
+      "score": 47,
       "confidence": "高",
       "signals": [
-        "analytics",
-        "sql"
+        "generative ai"
       ],
-      "why_it_matters": "「analytics、sql」が検出されました。保存、処理、検索、移行の選択肢または性能・運用特性に関わる更新です。",
-      "design_perspective": "「analytics、sql」が検出されました。保存、処理、検索、移行の選択肢または性能・運用特性に関わる更新です。 OCIでは「compartment governanceとdatabase-centered enterprise workloadを明示的に構成する」前提で、Tenancy / Compartment / Region / Availability Domain / Fault Domainのどこが変わるかを確認します。",
+      "why_it_matters": "「generative ai」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。",
+      "design_perspective": "「generative ai」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。 OCIでは「compartment governanceとdatabase-centered enterprise workloadを明示的に構成する」前提で、Tenancy / Compartment / Region / Availability Domain / Fault Domainのどこが変わるかを確認します。",
       "operations_perspective": "Monitoring・Logging・Audit・Cloud GuardとDB version、shape、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
-      "cross_cloud_context": "データ領域の比較起点: AWS: S3 / Glue / Redshift / Aurora / AZURE: ADLS / Fabric / Azure SQL / GCP: Cloud Storage / BigQuery / Spanner / OCI: Object Storage / Autonomous Database / MySQL HeatWave。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
-      "study_impact": "対象: OCI Architect Professional。データ系試験では、整合性・レイテンシ・スケーリング・運用負荷のトレードオフとして整理します。",
-      "recommended_action": "対象ワークロード、整合性、上限、互換性、移行と復旧方法を確認し、データ設計の差分をADRへ反映します。"
+      "cross_cloud_context": "生成AI領域の比較起点: AWS: Amazon Bedrock / AgentCore / AZURE: Azure AI Foundry / GCP: Vertex AI / Gemini Enterprise / OCI: OCI Generative AI。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
+      "study_impact": "対象: OCI Architect Professional。生成AI系試験では、機能名だけでなく既存方式との使い分けと運用上の制約を確認します。",
+      "recommended_action": "成熟度、対応リージョン、データ境界、評価方法、料金を確認し、採用ADRと運用手順への影響を記録します。"
     }
   ]
 }
