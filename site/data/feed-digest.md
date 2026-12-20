@@ -1,11 +1,11 @@
 # Cloud Hub release intelligence
 
-生成日時: 2026-12-19T21:21:08.987526Z
+生成日時: 2026-12-20T21:22:47.830905Z
 取得元: 4/4、分析件数: 48
 
 ## 優先項目
 
-### 今すぐ確認 (83) — GCP / セキュリティ / security
+### 今すぐ確認 (80) — GCP / セキュリティ / security
 
 2026-12-16 [Gemini Enterprise Agent Platform — Security: A security vulnerability tracked as CVE-2026-137925 in custom training jobs has been addressed, and no customer action is required. For more](https://docs.cloud.google.com/release-notes)
 
@@ -77,15 +77,6 @@
 - Cross-cloud: 生成AI領域の比較起点: AWS: Amazon Bedrock / AgentCore / AZURE: Azure AI Foundry / GCP: Vertex AI / Gemini Enterprise / OCI: OCI Generative AI。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。
 - 次の行動: 成熟度、対応リージョン、データ境界、評価方法、料金を確認し、採用ADRと運用手順への影響を記録します。
 
-### 今週確認 (60) — GCP / 生成AI / ga
-
-2026-12-16 [BigQuery — Feature: You can use the recommendation hub in the conversational analytics agent editor to review and apply system-generated recommendations to impr](https://docs.cloud.google.com/release-notes)
-
-- 設計観点: 「generally available、agent、rag」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。 GCPでは「project境界、global platform、managed data、SRE原則から設計する」前提で、Organization / Folder / Projectとzonal・regional・global resource scopeのどこが変わるかを確認します。
-- 運用観点: Cloud Operations・Audit Logs・quotaとlaunch stage、model/API versionを確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。
-- Cross-cloud: 生成AI領域の比較起点: AWS: Amazon Bedrock / AgentCore / AZURE: Azure AI Foundry / GCP: Vertex AI / Gemini Enterprise / OCI: OCI Generative AI。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。
-- 次の行動: 成熟度、対応リージョン、データ境界、評価方法、料金を確認し、採用ADRと運用手順への影響を記録します。
-
 ### 今週確認 (59) — GCP / セキュリティ / ga
 
 2026-12-17 [Gemini Enterprise Agent Platform — Feature: Data residency support for the Security page in the US jurisdictional console (GA)](https://docs.cloud.google.com/release-notes)
@@ -130,6 +121,15 @@
 - 運用観点: Cloud Operations・Audit Logs・quotaとlaunch stage、model/API versionを確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。
 - Cross-cloud: データ領域の比較起点: AWS: S3 / Glue / Redshift / Aurora / AZURE: ADLS / Fabric / Azure SQL / GCP: Cloud Storage / BigQuery / Spanner / OCI: Object Storage / Autonomous Database / MySQL HeatWave。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。
 - 次の行動: 対象ワークロード、整合性、上限、互換性、移行と復旧方法を確認し、データ設計の差分をADRへ反映します。
+
+### 今週確認 (57) — GCP / 生成AI / ga
+
+2026-12-16 [BigQuery — Feature: You can use the recommendation hub in the conversational analytics agent editor to review and apply system-generated recommendations to impr](https://docs.cloud.google.com/release-notes)
+
+- 設計観点: 「generally available、agent、rag」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。 GCPでは「project境界、global platform、managed data、SRE原則から設計する」前提で、Organization / Folder / Projectとzonal・regional・global resource scopeのどこが変わるかを確認します。
+- 運用観点: Cloud Operations・Audit Logs・quotaとlaunch stage、model/API versionを確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。
+- Cross-cloud: 生成AI領域の比較起点: AWS: Amazon Bedrock / AgentCore / AZURE: Azure AI Foundry / GCP: Vertex AI / Gemini Enterprise / OCI: OCI Generative AI。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。
+- 次の行動: 成熟度、対応リージョン、データ境界、評価方法、料金を確認し、採用ADRと運用手順への影響を記録します。
 
 ### 今週確認 (57) — OCI / 生成AI / update
 
