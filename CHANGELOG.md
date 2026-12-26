@@ -1,5 +1,12 @@
 # Changelog
 
+## 2.2.1-alpha.1 — 2026-12-26
+
+### Changed
+
+- cloud feed digestを最新化
+- repository内の開発用設定を追加
+
 ## 2.2.0 — 2026-07-23
 
 ### Added
