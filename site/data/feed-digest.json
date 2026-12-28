@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-27T21:21:49.654286Z",
+  "generated_at": "2026-12-28T21:22:02.395326Z",
   "analyzer": {
     "name": "tiny-naive-bayes-plus-rules",
     "version": "2.0",
@@ -43,13 +43,12 @@
     },
     "categories": {
       "genai": 17,
+      "security": 7,
       "deprecation": 7,
-      "security": 6,
       "network": 6,
       "operations": 5,
-      "data": 5,
-      "certification": 1,
-      "cost": 1
+      "data": 4,
+      "certification": 2
     },
     "vendors": {
       "gcp": 12,
@@ -1120,6 +1119,35 @@
       "recommended_action": "通信経路、名前解決、到達性、障害ドメインを図にし、同等機能との差と切戻し方法を更新します。"
     },
     {
+      "id": "98eb95d20224403c",
+      "vendor": "aws",
+      "source": "AWS What's New",
+      "title": "AWS IoT Core now supports P-384 server certificates for custom domains",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-iot-core-p384-custom-domain/",
+      "published_at": "2026-12-28T18:31:00Z",
+      "excerpt": "AWS IoT Core now supports server certificates that use the Elliptic Curve Digital Signature Algorithm (ECDSA) P-384 keys for custom domains . With custom domains, your devices connect to AWS IoT Core through a domain name you own, using a server certificate you provide. P-384 cer",
+      "category": "security",
+      "category_label": "セキュリティ",
+      "tags": [
+        "security"
+      ],
+      "priority": "記録のみ",
+      "release_stage": "update",
+      "comparison_category": "security",
+      "score": 48,
+      "confidence": "高",
+      "signals": [
+        "security",
+        "compliance"
+      ],
+      "why_it_matters": "「security、compliance」が検出されました。権限境界、データ保護、プライベート接続または監査設計を変える可能性があります。",
+      "design_perspective": "「security、compliance」が検出されました。権限境界、データ保護、プライベート接続または監査設計を変える可能性があります。 AWSでは「service primitivesをaccount/Region境界で組み合わせる」前提で、Account / OU / Region / VPCとservice固有resource policyのどこが変わるかを確認します。",
+      "operations_perspective": "CloudWatch・CloudTrail・Configとservice quota、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
+      "cross_cloud_context": "セキュリティ領域の比較起点: AWS: Security Hub / GuardDuty / IAM / AZURE: Defender for Cloud / Entra / Policy / GCP: Security Command Center / Cloud IAM / OCI: Cloud Guard / Security Zones / IAM。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
+      "study_impact": "対象: AIP-C01, SAP-C02, SCS-C03。IAM・暗号化・ネットワーク境界のどの層で効く統制かを整理すると、横断的な設計問題に効きます。",
+      "recommended_action": "既存構成への適用範囲、既定値、監査証跡を確認し、必要なら統制と例外手順を更新します。"
+    },
+    {
       "id": "a8c11e96fc880e1a",
       "vendor": "aws",
       "source": "AWS What's New",
@@ -1300,35 +1328,6 @@
       "recommended_action": "SLI、ログ、失敗時動作、quota、料金を確認し、監視とランブックの変更要否を記録します。"
     },
     {
-      "id": "9c24de65f850c208",
-      "vendor": "aws",
-      "source": "AWS What's New",
-      "title": "Amazon EC2 M8a instances now available in the Europe (London) Region",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-ec2-m8a-europe-london/",
-      "published_at": "2026-12-24T18:09:00Z",
-      "excerpt": "Starting today, general-purpose Amazon EC2 M8a instances are available in the AWS Europe (London) Region. M8a instances are powered by 5th Gen AMD EPYC processors (formerly code named Turin) with a maximum frequency of 4.5 GHz, deliver up to 30% higher performance, and up to 19% ",
-      "category": "cost",
-      "category_label": "コスト",
-      "tags": [
-        "cost"
-      ],
-      "priority": "記録のみ",
-      "release_stage": "ga",
-      "comparison_category": "cost",
-      "score": 47,
-      "confidence": "高",
-      "signals": [
-        "now available",
-        "price"
-      ],
-      "why_it_matters": "「now available、price」が検出されました。継続費用または価格性能比を変える可能性がある更新です。",
-      "design_perspective": "「now available、price」が検出されました。継続費用または価格性能比を変える可能性がある更新です。 AWSでは「service primitivesをaccount/Region境界で組み合わせる」前提で、Account / OU / Region / VPCとservice固有resource policyのどこが変わるかを確認します。",
-      "operations_perspective": "CloudWatch・CloudTrail・Configとservice quota、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
-      "cross_cloud_context": "コスト領域の比較起点: AWS: Cost Explorer / Savings Plans / AZURE: Cost Management / Reservations / GCP: Cloud Billing / CUD / OCI: Cost Analysis / Universal Credits。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
-      "study_impact": "対象: AIP-C01, SAP-C02, SCS-C03。オンデマンド、予約・コミット、バッチ、サーバーレスの利用率別トレードオフを整理します。",
-      "recommended_action": "料金表、commitment、データ転送、運用工数を確認し、代表ワークロードで総費用差を試算します。"
-    },
-    {
       "id": "71d50589e355e4d2",
       "vendor": "azure",
       "source": "Azure Service Updates",
@@ -1420,33 +1419,34 @@
       "recommended_action": "対象ワークロード、整合性、上限、互換性、移行と復旧方法を確認し、データ設計の差分をADRへ反映します。"
     },
     {
-      "id": "33a04cd71cec6e09",
+      "id": "9e2da2bfbca1e17e",
       "vendor": "aws",
       "source": "AWS What's New",
-      "title": "Amazon RDS now supports the latest Cumulative Update and GDR updates for Microsoft SQL Server",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-supports-latest-cumulative-update-gdr-microsoft-sql-server/",
-      "published_at": "2026-12-24T08:30:00Z",
-      "excerpt": "Amazon Relational Database Service (Amazon RDS) for SQL Server now supports the latest Cumulative Updates (CU) and General Distribution Release (GDR) updates for Microsoft SQL Server. This release includes support for Microsoft SQL Server 2017 CU31+GDR KB5132746 (RDS version 14.0",
-      "category": "data",
-      "category_label": "データ",
+      "title": "AWS Quick brings Flows automation, research, upgraded agents, and a new web experience to AWS GovCloud (US-West)",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-quick-flows-govcloud-west/",
+      "published_at": "2026-12-28T15:00:00Z",
+      "excerpt": "AWS Quick Flows, research, and upgraded chat agents are now available in the AWS GovCloud (US-West) Region. This launch builds on the dashboards, chat agents, and data Q&A that Quick customers in AWS GovCloud (US-West) already use. With Flows, you describe a process in chat and Q",
+      "category": "certification",
+      "category_label": "資格・学習",
       "tags": [
-        "data"
+        "certification",
+        "genai"
       ],
       "priority": "記録のみ",
-      "release_stage": "update",
-      "comparison_category": "data",
+      "release_stage": "ga",
+      "comparison_category": "genai",
       "score": 46,
       "confidence": "高",
       "signals": [
-        "database",
-        "sql"
+        "now available",
+        "agent"
       ],
-      "why_it_matters": "「database、sql」が検出されました。保存、処理、検索、移行の選択肢または性能・運用特性に関わる更新です。",
-      "design_perspective": "「database、sql」が検出されました。保存、処理、検索、移行の選択肢または性能・運用特性に関わる更新です。 AWSでは「service primitivesをaccount/Region境界で組み合わせる」前提で、Account / OU / Region / VPCとservice固有resource policyのどこが変わるかを確認します。",
+      "why_it_matters": "「now available、agent」が検出されました。試験範囲、受験期限、教材の鮮度または資格ロードマップに直接影響する更新です。",
+      "design_perspective": "「now available、agent」が検出されました。試験範囲、受験期限、教材の鮮度または資格ロードマップに直接影響する更新です。 AWSでは「service primitivesをaccount/Region境界で組み合わせる」前提で、Account / OU / Region / VPCとservice固有resource policyのどこが変わるかを確認します。",
       "operations_perspective": "CloudWatch・CloudTrail・Configとservice quota、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
-      "cross_cloud_context": "データ領域の比較起点: AWS: S3 / Glue / Redshift / Aurora / AZURE: ADLS / Fabric / Azure SQL / GCP: Cloud Storage / BigQuery / Spanner / OCI: Object Storage / Autonomous Database / MySQL HeatWave。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
-      "study_impact": "対象: AIP-C01, SAP-C02, SCS-C03。データ系試験では、整合性・レイテンシ・スケーリング・運用負荷のトレードオフとして整理します。",
-      "recommended_action": "対象ワークロード、整合性、上限、互換性、移行と復旧方法を確認し、データ設計の差分をADRへ反映します。"
+      "cross_cloud_context": "生成AI領域の比較起点: AWS: Amazon Bedrock / AgentCore / AZURE: Azure AI Foundry / GCP: Vertex AI / Gemini Enterprise / OCI: OCI Generative AI。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
+      "study_impact": "対象: AIP-C01, SAP-C02, SCS-C03。現行の試験ガイドと教材の差分を確認し、廃止日や改定日から逆算して学習順を調整します。",
+      "recommended_action": "公式試験ページを開き、コード、変更日、登録期限を確認します。"
     },
     {
       "id": "ad31324dd1284686",
