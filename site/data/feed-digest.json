@@ -1,6 +1,6 @@
 {
   "schema_version": 2,
-  "generated_at": "2026-12-28T21:22:02.395326Z",
+  "generated_at": "2026-12-29T21:21:48.878825Z",
   "analyzer": {
     "name": "tiny-naive-bayes-plus-rules",
     "version": "2.0",
@@ -43,10 +43,10 @@
     },
     "categories": {
       "genai": 17,
-      "security": 7,
+      "security": 8,
       "deprecation": 7,
-      "network": 6,
       "operations": 5,
+      "network": 5,
       "data": 4,
       "certification": 2
     },
@@ -965,6 +965,37 @@
       "recommended_action": "SLI、ログ、失敗時動作、quota、料金を確認し、監視とランブックの変更要否を記録します。"
     },
     {
+      "id": "33fda95a73296c2b",
+      "vendor": "aws",
+      "source": "AWS What's New",
+      "title": "Amazon RDS Blue/Green Deployments now support changing database encryption with minimal downtime",
+      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/amazon-rds-blue-green-encryption-changes/",
+      "published_at": "2026-12-29T17:00:13Z",
+      "excerpt": "Amazon Relational Database Service (Amazon RDS) Blue/Green Deployments now support encrypting the green environment with a different AWS Key Management Service (KMS) key than the blue environment. You can use this to encrypt an unencrypted database with an AWS managed key or a cu",
+      "category": "security",
+      "category_label": "セキュリティ",
+      "tags": [
+        "security",
+        "data",
+        "operations"
+      ],
+      "priority": "記録のみ",
+      "release_stage": "update",
+      "comparison_category": "security",
+      "score": 49,
+      "confidence": "高",
+      "signals": [
+        "encryption",
+        "kms"
+      ],
+      "why_it_matters": "「encryption、kms」が検出されました。権限境界、データ保護、プライベート接続または監査設計を変える可能性があります。",
+      "design_perspective": "「encryption、kms」が検出されました。権限境界、データ保護、プライベート接続または監査設計を変える可能性があります。 AWSでは「service primitivesをaccount/Region境界で組み合わせる」前提で、Account / OU / Region / VPCとservice固有resource policyのどこが変わるかを確認します。",
+      "operations_perspective": "CloudWatch・CloudTrail・Configとservice quota、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
+      "cross_cloud_context": "セキュリティ領域の比較起点: AWS: Security Hub / GuardDuty / IAM / AZURE: Defender for Cloud / Entra / Policy / GCP: Security Command Center / Cloud IAM / OCI: Cloud Guard / Security Zones / IAM。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
+      "study_impact": "対象: AIP-C01, SAP-C02, SCS-C03。IAM・暗号化・ネットワーク境界のどの層で効く統制かを整理すると、横断的な設計問題に効きます。",
+      "recommended_action": "既存構成への適用範囲、既定値、監査証跡を確認し、必要なら統制と例外手順を更新します。"
+    },
+    {
       "id": "7e2d743c32108522",
       "vendor": "aws",
       "source": "AWS What's New",
@@ -1237,35 +1268,6 @@
       "recommended_action": "成熟度、対応リージョン、データ境界、評価方法、料金を確認し、採用ADRと運用手順への影響を記録します。"
     },
     {
-      "id": "06a31849c9769524",
-      "vendor": "oci",
-      "source": "OCI Release Notes",
-      "title": "Expanded imported-model coverage in Frankfurt",
-      "url": "https://docs.oracle.com/iaas/releasenotes/generative-ai/imported-models-frankfurt-watermark-coverage.htm",
-      "published_at": "2026-12-14T12:00:00Z",
-      "excerpt": "OCI Generative AI now supports text watermarking for 26 imported models in Germany Central (Frankfurt) ( eu-frankfurt-1 , OC1) and 20 imported models in EU Sovereign Central (Frankfurt) ( eu-frankfurt-2 , OC19). For supported models and minimum cluster unit shapes, see Import Mod",
-      "category": "genai",
-      "category_label": "生成AI",
-      "tags": [
-        "genai"
-      ],
-      "priority": "記録のみ",
-      "release_stage": "update",
-      "comparison_category": "genai",
-      "score": 48,
-      "confidence": "高",
-      "signals": [
-        "generative ai",
-        "rag"
-      ],
-      "why_it_matters": "「generative ai、rag」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。",
-      "design_perspective": "「generative ai、rag」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。 OCIでは「compartment governanceとdatabase-centered enterprise workloadを明示的に構成する」前提で、Tenancy / Compartment / Region / Availability Domain / Fault Domainのどこが変わるかを確認します。",
-      "operations_perspective": "Monitoring・Logging・Audit・Cloud GuardとDB version、shape、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
-      "cross_cloud_context": "生成AI領域の比較起点: AWS: Amazon Bedrock / AgentCore / AZURE: Azure AI Foundry / GCP: Vertex AI / Gemini Enterprise / OCI: OCI Generative AI。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
-      "study_impact": "対象: OCI Architect Professional。生成AI系試験では、機能名だけでなく既存方式との使い分けと運用上の制約を確認します。",
-      "recommended_action": "成熟度、対応リージョン、データ境界、評価方法、料金を確認し、採用ADRと運用手順への影響を記録します。"
-    },
-    {
       "id": "f6be2fbeb46803fd",
       "vendor": "oci",
       "source": "OCI Release Notes",
@@ -1449,36 +1451,6 @@
       "recommended_action": "公式試験ページを開き、コード、変更日、登録期限を確認します。"
     },
     {
-      "id": "ad31324dd1284686",
-      "vendor": "aws",
-      "source": "AWS What's New",
-      "title": "Amazon WorkSpaces Applications adds AWS PrivateLink for Windows Desktop OS",
-      "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/workspaces-apps-privatelink-windows-byol/",
-      "published_at": "2026-12-21T08:00:00Z",
-      "excerpt": "Amazon WorkSpaces Applications now supports AWS PrivateLink for Windows Desktop operating system (BYOL) workloads, enabling you to stream business-critical applications requiring Windows Desktop operating systems like Windows 11 while keeping all network traffic on the AWS networ",
-      "category": "network",
-      "category_label": "ネットワーク",
-      "tags": [
-        "network"
-      ],
-      "priority": "記録のみ",
-      "release_stage": "update",
-      "comparison_category": "network",
-      "score": 46,
-      "confidence": "高",
-      "signals": [
-        "network",
-        "vpn",
-        "privatelink"
-      ],
-      "why_it_matters": "「network、vpn、privatelink」が検出されました。接続経路、到達性、負荷分散、名前解決またはハイブリッド接続に関わる更新です。",
-      "design_perspective": "「network、vpn、privatelink」が検出されました。接続経路、到達性、負荷分散、名前解決またはハイブリッド接続に関わる更新です。 AWSでは「service primitivesをaccount/Region境界で組み合わせる」前提で、Account / OU / Region / VPCとservice固有resource policyのどこが変わるかを確認します。",
-      "operations_perspective": "CloudWatch・CloudTrail・Configとservice quota、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
-      "cross_cloud_context": "ネットワーク領域の比較起点: AWS: VPC / Transit Gateway / PrivateLink / AZURE: VNet / Virtual WAN / Private Link / GCP: VPC / Network Connectivity Center / Private Service Connect / OCI: VCN / DRG / Private Endpoint。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
-      "study_impact": "対象: AIP-C01, SAP-C02, SCS-C03。L4/L7、公開/非公開、リージョナル/グローバルの軸で既存サービスとの違いを整理します。",
-      "recommended_action": "通信経路、名前解決、到達性、障害ドメインを図にし、同等機能との差と切戻し方法を更新します。"
-    },
-    {
       "id": "ce4a5b9ddb7218e7",
       "vendor": "oci",
       "source": "OCI Release Notes",
@@ -1507,6 +1479,35 @@
       "cross_cloud_context": "データ領域の比較起点: AWS: S3 / Glue / Redshift / Aurora / AZURE: ADLS / Fabric / Azure SQL / GCP: Cloud Storage / BigQuery / Spanner / OCI: Object Storage / Autonomous Database / MySQL HeatWave。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
       "study_impact": "対象: OCI Architect Professional。データ系試験では、整合性・レイテンシ・スケーリング・運用負荷のトレードオフとして整理します。",
       "recommended_action": "対象ワークロード、整合性、上限、互換性、移行と復旧方法を確認し、データ設計の差分をADRへ反映します。"
+    },
+    {
+      "id": "06a31849c9769524",
+      "vendor": "oci",
+      "source": "OCI Release Notes",
+      "title": "Expanded imported-model coverage in Frankfurt",
+      "url": "https://docs.oracle.com/iaas/releasenotes/generative-ai/imported-models-frankfurt-watermark-coverage.htm",
+      "published_at": "2026-12-14T12:00:00Z",
+      "excerpt": "OCI Generative AI now supports text watermarking for 26 imported models in Germany Central (Frankfurt) ( eu-frankfurt-1 , OC1) and 20 imported models in EU Sovereign Central (Frankfurt) ( eu-frankfurt-2 , OC19). For supported models and minimum cluster unit shapes, see Import Mod",
+      "category": "genai",
+      "category_label": "生成AI",
+      "tags": [
+        "genai"
+      ],
+      "priority": "記録のみ",
+      "release_stage": "update",
+      "comparison_category": "genai",
+      "score": 45,
+      "confidence": "高",
+      "signals": [
+        "generative ai",
+        "rag"
+      ],
+      "why_it_matters": "「generative ai、rag」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。",
+      "design_perspective": "「generative ai、rag」が検出されました。生成AIの設計選択肢、モデル連携、RAGまたはエージェント構成に影響する更新です。 OCIでは「compartment governanceとdatabase-centered enterprise workloadを明示的に構成する」前提で、Tenancy / Compartment / Region / Availability Domain / Fault Domainのどこが変わるかを確認します。",
+      "operations_perspective": "Monitoring・Logging・Audit・Cloud GuardとDB version、shape、Region展開を確認。既存resourceへの適用、既定値、Region、quota、metric、料金、rollbackを確認します。",
+      "cross_cloud_context": "生成AI領域の比較起点: AWS: Amazon Bedrock / AgentCore / AZURE: Azure AI Foundry / GCP: Vertex AI / Gemini Enterprise / OCI: OCI Generative AI。同等性を示す一覧ではありません。resource scope、IAM、HA、運用者責任を個別に比較します。",
+      "study_impact": "対象: OCI Architect Professional。生成AI系試験では、機能名だけでなく既存方式との使い分けと運用上の制約を確認します。",
+      "recommended_action": "成熟度、対応リージョン、データ境界、評価方法、料金を確認し、採用ADRと運用手順への影響を記録します。"
     },
     {
       "id": "9dc433b673c62f55",
